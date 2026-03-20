@@ -1,4 +1,3 @@
-import React from 'react'
 import { useUserStore } from '../stores/userStore'
 import { useLessonStore } from '../stores/lessonStore'
 import LessonCard from '../components/Lesson/LessonCard'

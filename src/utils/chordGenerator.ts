@@ -73,7 +73,7 @@ export function generateChordProgression(
 ): Array<{root: string, type: ChordType, degree: number}> {
   const KEY_NOTES = ['C', 'D', 'E', 'F', 'G', 'A', 'B']
   const CHORD_TYPES: Record<number, ChordType> = {
-    1: 'major', 2: 'minor', 3: 'minor', 4: 'major', 5: 'major', 6: 'minor', 7: 'dim'
+    1: 'major', 2: 'minor', 3: 'minor', 4: 'major', 5: 'major', 6: 'minor', 7: 'minor' // 7级用m7代替
   }
 
   return progression.map(degree => {

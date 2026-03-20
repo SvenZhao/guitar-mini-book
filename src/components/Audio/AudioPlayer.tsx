@@ -1,4 +1,3 @@
-import React from 'react'
 
 interface AudioPlayerProps {
   pitch: string

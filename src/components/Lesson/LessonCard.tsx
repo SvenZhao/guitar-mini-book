@@ -1,4 +1,3 @@
-import React from 'react'
 import type { Lesson } from '../../data/lessons'
 
 interface LessonCardProps {

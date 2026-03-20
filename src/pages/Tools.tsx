@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
 import Fretboard from '../components/Fretboard/Fretboard'
 import { getAllPositionsForPitch } from '../utils/pitchMapper'
 import { generateChordProgression } from '../utils/chordGenerator'

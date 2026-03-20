@@ -1,4 +1,4 @@
-import React, { useState, useCallback } from 'react'
+import { useState, useCallback } from 'react'
 import { useUserStore } from '../stores/userStore'
 import { useLessonStore } from '../stores/lessonStore'
 import Fretboard from '../components/Fretboard/Fretboard'
@@ -63,7 +63,7 @@ export default function Practice() {
           <div>
             <h1 className="text-lg font-medium">{currentLessonData.title}</h1>
             <p className="text-sm text-[var(--color-muted)]">
-              第{currentLesson.lesson}课 · {currentLessonData.noteCount}音练习
+              第{currentLessonData.lesson}课 · {currentLessonData.noteCount}音练习
             </p>
           </div>
           <div className="text-2xl font-mono text-[var(--color-primary)]">
