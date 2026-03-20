@@ -2,29 +2,9 @@
  * 课程数据状态管理
  */
 import { create } from 'zustand'
+import { lessons, type Lesson, type Step } from '../data/lessons'
 
-// 前向声明，避免循环依赖
-export interface Lesson {
-  id: string
-  stage: number
-  lesson: number
-  noteCount: number
-  title: string
-  description: string
-  notes: string[]
-  melody: number[]
-  chords: number[]
-  tempo: number
-  steps: Step[]
-}
-
-export interface Step {
-  type: 'listen' | 'find' | 'degree' | 'play' | 'transform'
-  instruction: string
-  targetNotes?: number[]
-  highlightPositions?: Array<{string: number, fret: number}>
-  expectedAction?: string
-}
+export type { Lesson, Step }
 
 interface LessonState {
   lessons: Lesson[]
@@ -33,11 +13,10 @@ interface LessonState {
   getLessonById: (id: string) => Lesson | undefined
   getLessonsByStage: (stage: number) => Lesson[]
   setCurrentLesson: (lesson: Lesson | null) => void
-  setLessons: (lessons: Lesson[]) => void
 }
 
 export const useLessonStore = create<LessonState>((set, get) => ({
-  lessons: [],
+  lessons,
   currentLesson: null,
 
   getLessonById: (id) => {
@@ -50,9 +29,5 @@ export const useLessonStore = create<LessonState>((set, get) => ({
 
   setCurrentLesson: (lesson) => {
     set({ currentLesson: lesson })
-  },
-
-  setLessons: (lessons) => {
-    set({ lessons })
   },
 }))
