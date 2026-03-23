@@ -1,0 +1,23 @@
+.block {
+  border: 1px solid;
+  border-radius: 12px;
+  padding: 24px 28px;
+  margin-bottom: 24px;
+}
+
+.title {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+
+.content {
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.content strong {
+  color: var(--ink);
+}

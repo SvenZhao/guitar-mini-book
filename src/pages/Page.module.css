@@ -1,0 +1,928 @@
+/**
+ * 页面共享样式模块
+ * 职责：所有页面共用的布局、排版、组件样式
+ */
+
+/* ── 页面容器 ── */
+.page {
+  min-height: 100vh;
+}
+
+/* ── Hero 区域 ── */
+.hero {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 72px 64px 64px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -60px; right: -60px;
+  width: 320px; height: 320px;
+  border-radius: 50%;
+  background: rgba(74, 66, 176, 0.15);
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: -40px; left: 200px;
+  width: 200px; height: 200px;
+  border-radius: 50%;
+  background: rgba(13, 107, 82, 0.1);
+}
+
+.heroTag {
+  display: inline-block;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: rgba(255, 255, 255, 0.4);
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.heroTitle {
+  font-family: var(--serif);
+  font-size: 52px;
+  font-weight: 700;
+  line-height: 1.15;
+  margin-bottom: 20px;
+  position: relative;
+  z-index: 1;
+  color: #fff;
+}
+
+.heroAccent {
+  color: var(--purple-m);
+}
+
+.heroDesc {
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.65);
+  max-width: 520px;
+  line-height: 1.8;
+  position: relative;
+  z-index: 1;
+  margin-bottom: 36px;
+}
+
+.heroGoals {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  max-width: 560px;
+  position: relative;
+  z-index: 1;
+}
+
+.heroGoal {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 12px 16px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.8);
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.heroGoalNum {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* ── 内容区 ── */
+.content {
+  padding: 56px 64px;
+  max-width: 860px;
+}
+
+/* ── Section ── */
+.section {
+  margin-bottom: 64px;
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 32px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.stageNum {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.sectionTitle {
+  font-family: var(--serif);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ink);
+  margin: 0;
+}
+
+.sectionSub {
+  font-size: 13px;
+  color: var(--ink3);
+  margin-top: 3px;
+}
+
+/* ── 标题 ── */
+.h3 {
+  font-family: var(--serif);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 28px 0 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.h3::before {
+  content: '';
+  display: inline-block;
+  width: 4px;
+  height: 16px;
+  border-radius: 2px;
+  background: var(--ink3);
+  flex-shrink: 0;
+}
+
+/* ── 段落 ── */
+.p {
+  font-size: 14px;
+  color: var(--ink2);
+  line-height: 1.8;
+  margin-bottom: 12px;
+}
+
+/* ── 两列布局 ── */
+.twoCol {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 20px 0;
+}
+
+.colCard {
+  border-radius: 10px;
+  padding: 18px 20px;
+  border: 1px solid transparent;
+}
+
+.colTitle {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.colList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.colList li {
+  font-size: 13px;
+  line-height: 1.6;
+  padding: 4px 0 4px 16px;
+  position: relative;
+  color: var(--ink2);
+}
+
+.colList li::before {
+  content: '·';
+  position: absolute;
+  left: 4px;
+  font-weight: 700;
+}
+
+/* ── Block ── */
+.block {
+  background: var(--paper2);
+  border-radius: 10px;
+  padding: 20px 24px;
+  margin-bottom: 14px;
+  border: 1px solid var(--border);
+}
+
+.blockTitle {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+
+.blockText {
+  font-size: 14px;
+  color: var(--ink2);
+  line-height: 1.75;
+  margin: 0;
+}
+
+.blockList {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 0;
+}
+
+.blockList li {
+  font-size: 14px;
+  color: var(--ink2);
+  line-height: 1.75;
+  padding: 3px 0 3px 18px;
+  position: relative;
+}
+
+.blockList li::before {
+  content: '—';
+  position: absolute;
+  left: 0;
+  color: var(--ink4);
+}
+
+.blockOl {
+  padding-left: 20px;
+  margin: 8px 0 0;
+}
+
+.blockOl li {
+  font-size: 14px;
+  color: var(--ink2);
+  line-height: 1.75;
+  padding: 3px 0;
+}
+
+/* ── Rule Callout ── */
+.ruleCallout {
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 12px;
+  padding: 24px 28px;
+  margin: 20px 0;
+}
+
+.rcTitle {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.45);
+  margin-bottom: 10px;
+}
+
+.rcText {
+  font-family: var(--serif);
+  font-size: 18px;
+  line-height: 1.6;
+  font-weight: 600;
+}
+
+.rcText em {
+  color: var(--purple-m);
+  font-style: normal;
+}
+
+/* ── Principle ── */
+.principle {
+  background: var(--purple-l);
+  border: 1px solid var(--purple-m);
+  border-radius: 12px;
+  padding: 24px 28px;
+  margin-bottom: 24px;
+}
+
+.principleTitle {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--purple);
+  letter-spacing: 0.04em;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+
+/* ── Table ── */
+.tableWrap {
+  overflow-x: auto;
+  margin: 16px 0;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.table thead {
+  background: var(--ink);
+  color: #fff;
+}
+
+.table thead th {
+  padding: 10px 14px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.03em;
+}
+
+.table tbody tr:nth-child(even) {
+  background: var(--paper2);
+}
+
+.table tbody tr:nth-child(odd) {
+  background: #fff;
+}
+
+.table tbody td {
+  padding: 10px 14px;
+  color: var(--ink2);
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.tdTime {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--teal);
+}
+
+.tdMono {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* ── Pill ── */
+.pill {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 600;
+  margin: 2px;
+  font-family: var(--mono);
+}
+
+/* ── Mode Switch ── */
+.modeSwitch {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.modeSwitchBtn {
+  padding: 6px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--paper2);
+  font-size: 12px;
+  color: var(--ink2);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.modeSwitchBtn:hover {
+  border-color: var(--ink3);
+}
+
+.modeSwitchBtnActive {
+  background: var(--ink);
+  color: #fff;
+  border-color: var(--ink);
+}
+
+/* ── Formula Box ── */
+.formulaBox {
+  background: var(--paper2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px 24px;
+}
+
+.formulaTitle {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink3);
+  margin-bottom: 12px;
+}
+
+.formulaLine {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.formulaNode {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.formulaArrow {
+  color: var(--ink4);
+  font-size: 12px;
+  font-family: var(--mono);
+}
+
+.formulaExample {
+  font-size: 12px;
+  color: var(--ink3);
+  font-family: var(--mono);
+}
+
+/* ── Derivator ── */
+.derivator {
+  background: var(--paper2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+  margin: 16px 0;
+}
+
+.derivatorTitle {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 16px;
+}
+
+.derivatorRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.derivatorLabel {
+  font-size: 13px;
+  color: var(--ink3);
+  padding-top: 6px;
+  min-width: 40px;
+  flex-shrink: 0;
+}
+
+.noteButtons {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.noteBtn {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: #fff;
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink2);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.noteBtn:hover {
+  border-color: var(--ink3);
+  background: var(--paper3);
+}
+
+.noteBtnActive {
+  background: var(--ink);
+  color: #fff;
+  border-color: var(--ink);
+}
+
+.typeButtons {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.typeBtn {
+  padding: 6px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: #fff;
+  font-size: 12px;
+  color: var(--ink2);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.typeBtn:hover {
+  border-color: var(--ink3);
+}
+
+.typeBtnActive {
+  background: var(--purple);
+  color: #fff;
+  border-color: var(--purple);
+}
+
+.derivatorResult {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.resultChordName {
+  font-family: var(--mono);
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.resultFormula {
+  font-size: 13px;
+  color: var(--ink3);
+  font-family: var(--mono);
+}
+
+.resultNotes {
+  display: flex;
+  gap: 16px;
+}
+
+.resultNote {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.resultNoteName {
+  font-family: var(--mono);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--blue);
+}
+
+.resultNoteLabel {
+  font-size: 11px;
+  color: var(--ink4);
+}
+
+/* ── Ornament List ── */
+.ornamentList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.ornamentCard {
+  background: var(--paper2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 20px;
+  transition: border-color 0.15s;
+}
+
+.ornamentCard:hover {
+  border-color: var(--ink3);
+}
+
+.ornamentHeader {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.ornamentNum {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.ornamentName {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.ornamentUsage {
+  font-size: 12px;
+  color: var(--ink3);
+}
+
+.ornamentArrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.ornamentNote {
+  padding: 3px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  font-family: var(--mono);
+}
+
+.ornamentDir {
+  font-size: 18px;
+  color: var(--ink4);
+}
+
+.ornamentDesc {
+  font-size: 13px;
+  color: var(--ink2);
+  line-height: 1.7;
+}
+
+/* ── Finger Cards ── */
+.fingerCards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.fingerCard {
+  border-radius: 10px;
+  padding: 16px;
+  text-align: center;
+  border: 1px solid;
+}
+
+.fingerName {
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.fingerLayer {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  margin-bottom: 8px;
+}
+
+.fingerRole {
+  font-size: 12px;
+  color: var(--ink2);
+  line-height: 1.5;
+  white-space: pre-line;
+}
+
+.fingerExample {
+  font-size: 11px;
+  margin-top: 6px;
+  color: var(--ink3);
+  white-space: pre-line;
+}
+
+/* ── Steps ── */
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 16px 0;
+}
+
+.stepCard {
+  display: flex;
+  gap: 18px;
+  background: var(--paper2);
+  border-radius: 12px;
+  padding: 18px 20px;
+  border: 1px solid var(--border);
+  transition: border-color 0.2s;
+}
+
+.stepCard:hover {
+  border-color: var(--ink3);
+}
+
+.stepNum {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.stepTitle {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+.stepDesc {
+  font-size: 13px;
+  color: var(--ink2);
+  line-height: 1.7;
+}
+
+/* ── Song List ── */
+.songList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.songCard {
+  background: var(--paper2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 20px;
+  transition: border-color 0.15s;
+}
+
+.songCard:hover {
+  border-color: var(--ink3);
+}
+
+.songHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.songTitle {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.songArtist {
+  font-size: 12px;
+  color: var(--ink3);
+  margin-top: 2px;
+}
+
+.songMeta {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.songKey {
+  font-size: 11px;
+  font-weight: 700;
+  background: var(--blue-l);
+  color: var(--blue);
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-family: var(--mono);
+}
+
+.songDifficulty {
+  font-size: 11px;
+  font-weight: 700;
+  background: var(--green-l);
+  color: var(--green);
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.songProgression {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--ink3);
+  margin-bottom: 6px;
+}
+
+.songDesc {
+  font-size: 13px;
+  color: var(--ink2);
+  margin-bottom: 8px;
+}
+
+.songHint {
+  font-size: 12px;
+  color: var(--ink3);
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-family: var(--mono);
+}
+
+.songHintLabel {
+  font-size: 10px;
+  font-weight: 700;
+  background: var(--amber-l);
+  color: var(--amber);
+  padding: 2px 6px;
+  border-radius: 4px;
+  flex-shrink: 0;
+  margin-top: 1px;
+  font-family: var(--sans);
+}
+
+/* ── Note Row ── */
+.noteRow {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.notePill {
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  font-family: var(--mono);
+}
+
+/* ── 响应式 ── */
+@media (max-width: 768px) {
+  .hero {
+    padding: 40px 24px;
+  }
+
+  .heroTitle {
+    font-size: 34px;
+  }
+
+  .heroGoals {
+    grid-template-columns: 1fr;
+  }
+
+  .content {
+    padding: 32px 20px;
+  }
+
+  .twoCol {
+    grid-template-columns: 1fr;
+  }
+
+  .fingerCards {
+    grid-template-columns: 1fr;
+  }
+
+  .ornamentArrow {
+    margin-left: 0;
+    flex-wrap: wrap;
+  }
+
+  .derivatorRow {
+    flex-direction: column;
+  }
+}

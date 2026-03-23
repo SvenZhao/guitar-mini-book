@@ -1,0 +1,178 @@
+/**
+ * FretBoard 样式模块
+ */
+.wrapper {
+  overflow-x: auto;
+  margin: 16px 0;
+  padding-bottom: 8px;
+}
+
+.fretLabelRow {
+  display: flex;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.fretLabel {
+  width: 52px;
+  text-align: center;
+  font-size: 11px;
+  color: var(--ink4);
+  font-family: var(--mono);
+  flex-shrink: 0;
+}
+
+.fretboard {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.stringRow {
+  display: flex;
+  align-items: center;
+}
+
+.stringLabel {
+  width: 36px;
+  font-size: 11px;
+  color: var(--ink3);
+  text-align: right;
+  padding-right: 6px;
+  font-family: var(--mono);
+  flex-shrink: 0;
+}
+
+.nut {
+  width: 4px;
+  height: 36px;
+  background: var(--ink2);
+  flex-shrink: 0;
+  border-radius: 2px;
+}
+
+.fretCell {
+  width: 52px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-left: 1px solid var(--border);
+  position: relative;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.fretCell:hover .emptyDot {
+  opacity: 0.4;
+  background: var(--ink3);
+}
+
+.openCell {
+  border-left: none;
+}
+
+.stringLine {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--border);
+  z-index: 0;
+}
+
+.dot {
+  position: relative;
+  z-index: 1;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  font-family: var(--mono);
+  border: 2px solid;
+  transition: transform 0.1s;
+}
+
+.dotPlayable {
+  cursor: pointer;
+}
+
+.dotActive {
+  transform: scale(1.2);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.4);
+}
+
+.emptyDot {
+  position: relative;
+  z-index: 1;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: transparent;
+  border: 1px solid var(--border);
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.markerRow {
+  display: flex;
+  align-items: center;
+  margin-top: 6px;
+}
+
+.markerCell {
+  width: 52px;
+  display: flex;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.marker {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ink4);
+}
+
+.markerDouble {
+  box-shadow: 12px 0 0 var(--ink4);
+}
+
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+  padding: 10px 16px;
+  background: var(--paper2);
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: var(--ink3);
+  font-family: var(--mono);
+}
+
+.legendDot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+}
+
+.legendHint {
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--ink4);
+  font-style: italic;
+}

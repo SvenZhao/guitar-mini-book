@@ -1,0 +1,187 @@
+/**
+ * ScalePlayer 样式模块
+ */
+.wrapper {
+  margin: 16px 0;
+}
+
+.stringSelector {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.stringBtn {
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--paper2);
+  font-size: 12px;
+  color: var(--ink2);
+  cursor: pointer;
+  font-family: var(--mono);
+  transition: all 0.15s;
+}
+
+.stringBtn:hover {
+  border-color: var(--ink3);
+  background: var(--paper3);
+}
+
+.stringBtnActive {
+  background: var(--ink);
+  color: #fff;
+  border-color: var(--ink);
+}
+
+.stringInfo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.stringName {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.openNote {
+  font-size: 12px;
+  color: var(--ink3);
+  font-family: var(--mono);
+}
+
+.playAllBtn {
+  margin-left: auto;
+  padding: 6px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--paper2);
+  font-size: 12px;
+  color: var(--ink2);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.playAllBtn:hover:not(:disabled) {
+  background: var(--ink);
+  color: #fff;
+  border-color: var(--ink);
+}
+
+.playAllBtnActive {
+  background: var(--blue-l);
+  color: var(--blue);
+  border-color: var(--blue-m);
+}
+
+.singleFretboard {
+  overflow-x: auto;
+  padding-bottom: 8px;
+}
+
+.fretLabels {
+  display: flex;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.labelSpacer {
+  width: 52px;
+  flex-shrink: 0;
+}
+
+.fretLabel {
+  width: 52px;
+  text-align: center;
+  font-size: 10px;
+  color: var(--ink4);
+  font-family: var(--mono);
+  flex-shrink: 0;
+}
+
+.stringRow {
+  display: flex;
+  align-items: center;
+}
+
+.stringNameCell {
+  width: 36px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink3);
+  text-align: right;
+  padding-right: 6px;
+  font-family: var(--mono);
+  flex-shrink: 0;
+}
+
+.nutBar {
+  width: 4px;
+  height: 40px;
+  background: var(--ink2);
+  flex-shrink: 0;
+  border-radius: 2px;
+}
+
+.fretCell {
+  width: 52px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-left: 1px solid var(--border);
+  position: relative;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.fretCell:hover .dot {
+  transform: scale(1.1);
+}
+
+.stringLine {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--border);
+  z-index: 0;
+}
+
+.dot {
+  position: relative;
+  z-index: 1;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  font-family: var(--mono);
+  transition: transform 0.15s;
+}
+
+.dotActive {
+  transform: scale(1.2);
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.5);
+}
+
+.dotPentatonic {
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.6);
+}
+
+.hint {
+  font-size: 11px;
+  color: var(--ink4);
+  margin-top: 10px;
+  text-align: center;
+  font-style: italic;
+}

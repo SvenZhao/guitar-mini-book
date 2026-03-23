@@ -1,0 +1,140 @@
+/**
+ * ChordPlayer 样式模块
+ */
+.wrapper {
+  margin: 16px 0;
+}
+
+.title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 12px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 12px;
+}
+
+.card {
+  background: var(--paper2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  cursor: pointer;
+  transition: all 0.15s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  position: relative;
+}
+
+.card:hover {
+  border-color: var(--ink3);
+  background: var(--paper3);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.cardPlaying {
+  border-color: var(--blue-m);
+  background: var(--blue-l);
+}
+
+.chordName {
+  font-family: var(--mono);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.roman {
+  font-size: 11px;
+  color: var(--ink4);
+  font-family: var(--mono);
+}
+
+.degrees {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.degreePill {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 700;
+  font-family: var(--mono);
+}
+
+.notes {
+  font-size: 11px;
+  color: var(--ink4);
+  font-family: var(--mono);
+}
+
+.playBtn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--paper3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  color: var(--ink3);
+  transition: all 0.15s;
+}
+
+.card:hover .playBtn {
+  background: var(--ink);
+  color: #fff;
+}
+
+.playBtnActive {
+  background: var(--blue) !important;
+  color: #fff !important;
+  animation: pulse 0.6s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+
+.functionList {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.functionItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--ink2);
+  line-height: 1.5;
+}
+
+.functionChord {
+  font-family: var(--mono);
+  font-weight: 700;
+  color: var(--ink);
+  min-width: 40px;
+  flex-shrink: 0;
+}
+
+.functionDesc {
+  color: var(--ink2);
+}
