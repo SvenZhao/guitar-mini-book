@@ -1,0 +1,1982 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>吉他自由之路</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #1a1a18;
+  --ink2: #3d3d3a;
+  --ink3: #6b6b66;
+  --ink4: #9b9b94;
+  --paper: #faf9f6;
+  --paper2: #f2f0eb;
+  --paper3: #e8e5de;
+  --border: #d8d4cb;
+  --blue: #1a5fa8;
+  --blue-l: #e8f0fb;
+  --blue-m: #4a85c8;
+  --purple: #4a42b0;
+  --purple-l: #eeedfb;
+  --purple-m: #7068cc;
+  --teal: #0d6b52;
+  --teal-l: #e0f4ee;
+  --teal-m: #2a9b78;
+  --amber: #7a4808;
+  --amber-l: #faecd8;
+  --amber-m: #c07020;
+  --green: #325c10;
+  --green-l: #e8f2dc;
+  --green-m: #5a9020;
+  --coral: #8c3218;
+  --coral-l: #faebe6;
+  --red: #9b1c1c;
+  --red-l: #fce8e8;
+  --serif: 'Noto Serif SC', serif;
+  --sans: 'Noto Sans SC', sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--sans);
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.7;
+  font-size: 15px;
+}
+
+/* ── Layout ── */
+.layout {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  min-height: 100vh;
+}
+
+/* ── Sidebar ── */
+.sidebar {
+  background: var(--ink);
+  color: var(--paper);
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  padding: 32px 0 40px;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-logo {
+  padding: 0 24px 28px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  margin-bottom: 16px;
+}
+
+.sidebar-logo .logo-title {
+  font-family: var(--serif);
+  font-size: 17px;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.4;
+  margin-bottom: 4px;
+}
+
+.sidebar-logo .logo-sub {
+  font-size: 11px;
+  color: rgba(255,255,255,0.45);
+  letter-spacing: 0.05em;
+}
+
+.nav-section {
+  padding: 8px 24px 4px;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: rgba(255,255,255,0.3);
+  text-transform: uppercase;
+  margin-top: 8px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 24px;
+  font-size: 13px;
+  color: rgba(255,255,255,0.6);
+  text-decoration: none;
+  transition: all 0.15s;
+  border-left: 2px solid transparent;
+  cursor: pointer;
+}
+
+.nav-item:hover { color: #fff; background: rgba(255,255,255,0.06); }
+.nav-item.active { color: #fff; border-left-color: #fff; background: rgba(255,255,255,0.08); }
+
+.nav-num {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  padding: 20px 24px 0;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  font-size: 11px;
+  color: rgba(255,255,255,0.25);
+  line-height: 1.5;
+}
+
+/* ── Main ── */
+.main {
+  padding: 0;
+  overflow-x: hidden;
+}
+
+/* ── Hero ── */
+.hero {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 72px 64px 64px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -60px; right: -60px;
+  width: 320px; height: 320px;
+  border-radius: 50%;
+  background: rgba(74,66,176,0.15);
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: -40px; left: 200px;
+  width: 200px; height: 200px;
+  border-radius: 50%;
+  background: rgba(13,107,82,0.1);
+}
+
+.hero-tag {
+  display: inline-block;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: rgba(255,255,255,0.4);
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.hero h1 {
+  font-family: var(--serif);
+  font-size: 52px;
+  font-weight: 700;
+  line-height: 1.15;
+  margin-bottom: 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.hero h1 span { color: var(--purple-m); }
+
+.hero-desc {
+  font-size: 16px;
+  color: rgba(255,255,255,0.65);
+  max-width: 520px;
+  line-height: 1.8;
+  position: relative;
+  z-index: 1;
+  margin-bottom: 36px;
+}
+
+.hero-goals {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  max-width: 560px;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-goal {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 8px;
+  padding: 12px 16px;
+  font-size: 13px;
+  color: rgba(255,255,255,0.8);
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.hero-goal .g-num {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* ── Content sections ── */
+.content {
+  padding: 56px 64px;
+  max-width: 860px;
+}
+
+.section { margin-bottom: 64px; }
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 32px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.stage-num {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.section-header h2 {
+  font-family: var(--serif);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.section-header .h2-sub {
+  font-size: 13px;
+  color: var(--ink3);
+  margin-top: 3px;
+}
+
+/* ── Principle block ── */
+.principle {
+  background: var(--purple-l);
+  border: 1px solid var(--purple-m);
+  border-radius: 12px;
+  padding: 24px 28px;
+  margin-bottom: 24px;
+}
+
+.principle .p-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--purple);
+  letter-spacing: 0.04em;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+
+.principle p {
+  font-size: 15px;
+  color: var(--purple);
+  line-height: 1.8;
+}
+
+.principle strong { color: var(--ink); }
+
+/* ── Two column ── */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 20px 0; }
+
+.col-card {
+  border-radius: 10px;
+  padding: 18px 20px;
+  border: 1px solid transparent;
+}
+
+.col-card .cc-title {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.col-card ul { list-style: none; }
+.col-card ul li {
+  font-size: 13px;
+  line-height: 1.6;
+  padding: 4px 0 4px 16px;
+  position: relative;
+}
+.col-card ul li::before {
+  content: '·';
+  position: absolute;
+  left: 4px;
+  font-weight: 700;
+}
+
+/* ── Block ── */
+.block {
+  background: var(--paper2);
+  border-radius: 10px;
+  padding: 20px 24px;
+  margin-bottom: 14px;
+  border: 1px solid var(--border);
+}
+
+.block .b-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.block .b-tag {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.block p, .block li {
+  font-size: 14px;
+  color: var(--ink2);
+  line-height: 1.75;
+}
+
+.block ul { list-style: none; padding: 0; }
+.block ul li { padding: 3px 0 3px 18px; position: relative; }
+.block ul li::before { content: '—'; position: absolute; left: 0; color: var(--ink4); }
+
+.block ol { padding-left: 20px; }
+.block ol li { padding: 3px 0; font-size: 14px; color: var(--ink2); }
+
+/* ── Accent block ── */
+.accent-block {
+  border-radius: 10px;
+  padding: 18px 22px;
+  margin: 16px 0;
+  border-left: 4px solid;
+}
+
+/* ── Goal box ── */
+.goal-box {
+  border-radius: 8px;
+  padding: 14px 18px;
+  margin-top: 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  border: 1px solid;
+}
+
+.goal-box .g-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  flex-shrink: 0;
+  margin-top: 2px;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.goal-box p { font-size: 13px; line-height: 1.6; }
+
+/* ── Table ── */
+.table-wrap { overflow-x: auto; margin: 16px 0; border-radius: 10px; border: 1px solid var(--border); }
+
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+
+thead { background: var(--ink); color: #fff; }
+thead th { padding: 10px 14px; text-align: left; font-weight: 600; font-size: 12px; letter-spacing: 0.03em; }
+
+tbody tr:nth-child(even) { background: var(--paper2); }
+tbody tr:nth-child(odd) { background: #fff; }
+tbody td { padding: 10px 14px; color: var(--ink2); border-bottom: 1px solid var(--border); vertical-align: middle; }
+tbody tr:last-child td { border-bottom: none; }
+
+.td-deg {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* ── Scale grid ── */
+.scale-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; margin: 16px 0; }
+
+.scale-note {
+  border-radius: 8px;
+  padding: 12px 8px;
+  text-align: center;
+  border: 1px solid;
+}
+
+.scale-note .sn-deg { font-size: 18px; font-weight: 700; }
+.scale-note .sn-name { font-size: 12px; margin-top: 2px; }
+.scale-note .sn-desc { font-size: 10px; margin-top: 4px; opacity: 0.7; }
+
+/* ── Fret diagram ── */
+.fret-section { margin: 20px 0; }
+
+.fret-label-row {
+  display: flex;
+  padding-left: 36px;
+  margin-bottom: 4px;
+}
+
+.fret-label {
+  width: 52px;
+  text-align: center;
+  font-size: 11px;
+  color: var(--ink4);
+  font-family: var(--mono);
+  flex-shrink: 0;
+}
+
+.string-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 2px;
+}
+
+.string-name {
+  width: 34px;
+  font-size: 11px;
+  color: var(--ink3);
+  text-align: right;
+  padding-right: 6px;
+  font-family: var(--mono);
+  flex-shrink: 0;
+}
+
+.nut-bar {
+  width: 4px;
+  height: 36px;
+  background: var(--ink2);
+  flex-shrink: 0;
+  border-radius: 2px;
+}
+
+.fret-cell {
+  width: 52px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-left: 1px solid var(--border);
+  position: relative;
+  flex-shrink: 0;
+}
+
+.fret-cell::after {
+  content: '';
+  position: absolute;
+  top: 50%; left: 0; right: 0;
+  height: 1px;
+  background: var(--border);
+  z-index: 0;
+}
+
+.fret-dot {
+  position: relative;
+  z-index: 1;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 600;
+  font-family: var(--mono);
+}
+
+/* ── Step cards ── */
+.steps { display: flex; flex-direction: column; gap: 14px; margin: 16px 0; }
+
+.step-card {
+  display: flex;
+  gap: 18px;
+  background: var(--paper2);
+  border-radius: 12px;
+  padding: 18px 20px;
+  border: 1px solid var(--border);
+  transition: border-color 0.2s;
+}
+
+.step-card:hover { border-color: var(--ink3); }
+
+.step-num-circle {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.step-content .sc-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+.step-content .sc-desc {
+  font-size: 13px;
+  color: var(--ink2);
+  line-height: 1.7;
+}
+
+.step-content .sc-desc strong { color: var(--ink); }
+
+/* ── Practice table ── */
+.practice-row {
+  display: grid;
+  grid-template-columns: 70px 130px 1fr;
+  gap: 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.practice-row:last-child { border-bottom: none; }
+.practice-row > div { padding: 12px 16px; font-size: 13px; }
+.practice-row:first-child > div {
+  background: var(--teal);
+  color: #fff;
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.practice-row:nth-child(even) > div { background: var(--paper2); }
+.practice-row:nth-child(odd):not(:first-child) > div { background: #fff; }
+
+.time-cell { font-family: var(--mono); font-size: 12px; color: var(--teal); font-weight: 600; }
+
+/* ── Chord pill ── */
+.chord-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  margin: 2px;
+}
+
+/* ── Progression display ── */
+.progression {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 12px 0;
+  padding: 16px 20px;
+  background: var(--paper2);
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
+
+.prog-chord {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.prog-chord .pc-name {
+  font-family: var(--mono);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.prog-chord .pc-deg {
+  font-size: 10px;
+  color: var(--ink3);
+  font-family: var(--mono);
+}
+
+.prog-chord .pc-notes {
+  font-size: 10px;
+  color: var(--ink4);
+}
+
+.prog-arrow { font-size: 18px; color: var(--ink4); padding: 0 4px; }
+.prog-highlight .pc-name { color: var(--amber); }
+
+/* ── Rule callout ── */
+.rule-callout {
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 12px;
+  padding: 24px 28px;
+  margin: 20px 0;
+  position: relative;
+}
+
+.rule-callout .rc-title {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.45);
+  margin-bottom: 10px;
+}
+
+.rule-callout .rc-text {
+  font-family: var(--serif);
+  font-size: 18px;
+  line-height: 1.6;
+  font-weight: 600;
+}
+
+.rule-callout .rc-text em { color: var(--purple-m); font-style: normal; }
+
+/* ── Hand diagram ── */
+.hand-diagram {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.finger-card {
+  border-radius: 10px;
+  padding: 16px;
+  text-align: center;
+  border: 1px solid;
+}
+
+.finger-card .fc-finger { font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+.finger-card .fc-role { font-size: 12px; line-height: 1.5; }
+.finger-card .fc-example { font-size: 11px; margin-top: 6px; opacity: 0.7; }
+
+/* ── Interval formula ── */
+.formula-box {
+  background: var(--paper2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px 24px;
+  margin: 14px 0;
+  font-family: var(--mono);
+}
+
+.formula-box .fb-title {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink3);
+  margin-bottom: 12px;
+  font-family: var(--sans);
+}
+
+.formula-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+  font-size: 13px;
+}
+
+.formula-line .fl-label {
+  width: 100px;
+  font-size: 12px;
+  color: var(--ink3);
+  font-family: var(--sans);
+  flex-shrink: 0;
+}
+
+.interval-node {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 4px 10px;
+  min-width: 52px;
+}
+
+.interval-node .in-deg { font-size: 13px; font-weight: 700; }
+.interval-node .in-semi { font-size: 9px; color: var(--ink4); }
+
+.interval-arrow { color: var(--ink4); font-size: 14px; }
+
+/* ── Collapsible ── */
+.collapsible { margin-bottom: 10px; }
+
+.coll-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  background: var(--paper2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.15s;
+  user-select: none;
+}
+
+.coll-header:hover { background: var(--paper3); }
+.coll-header.open { border-radius: 10px 10px 0 0; border-bottom-color: transparent; }
+
+.coll-title { font-size: 14px; font-weight: 600; color: var(--ink); }
+.coll-sub { font-size: 12px; color: var(--ink3); margin-top: 2px; }
+.coll-icon { font-size: 12px; color: var(--ink4); transition: transform 0.2s; }
+.coll-header.open .coll-icon { transform: rotate(180deg); }
+
+.coll-body {
+  display: none;
+  padding: 20px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-top: none;
+  border-radius: 0 0 10px 10px;
+}
+
+.coll-body.open { display: block; }
+
+/* ── Tag pills ── */
+.pill { display: inline-block; padding: 2px 9px; border-radius: 12px; font-size: 11px; font-weight: 600; margin: 2px; }
+
+/* ── Color helpers ── */
+.c-blue   { color: var(--blue); }
+.c-purple { color: var(--purple); }
+.c-teal   { color: var(--teal); }
+.c-amber  { color: var(--amber); }
+.c-green  { color: var(--green); }
+
+.bg-blue-l   { background: var(--blue-l); border-color: var(--blue-m); }
+.bg-purple-l { background: var(--purple-l); border-color: var(--purple-m); }
+.bg-teal-l   { background: var(--teal-l); border-color: var(--teal-m); }
+.bg-amber-l  { background: var(--amber-l); border-color: var(--amber-m); }
+.bg-green-l  { background: var(--green-l); border-color: var(--green-m); }
+.bg-coral-l  { background: var(--coral-l); border-color: var(--coral); }
+
+/* ── Divider ── */
+.divider { height: 1px; background: var(--border); margin: 40px 0; }
+
+/* ── Subsection title ── */
+h3 {
+  font-family: var(--serif);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 28px 0 14px;
+}
+
+h3::before {
+  content: '';
+  display: inline-block;
+  width: 4px;
+  height: 16px;
+  border-radius: 2px;
+  margin-right: 10px;
+  vertical-align: middle;
+  background: var(--ink3);
+}
+
+p { font-size: 14px; color: var(--ink2); line-height: 1.8; margin-bottom: 12px; }
+p strong { color: var(--ink); }
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .layout { grid-template-columns: 1fr; }
+  .sidebar { position: relative; height: auto; }
+  .content { padding: 32px 24px; }
+  .hero { padding: 40px 24px; }
+  .hero h1 { font-size: 34px; }
+  .two-col, .hand-diagram, .hero-goals { grid-template-columns: 1fr; }
+  .scale-grid { grid-template-columns: repeat(4, 1fr); }
+  .practice-row { grid-template-columns: 60px 1fr; }
+  .practice-row > div:nth-child(3) { grid-column: 1 / -1; padding-top: 0; }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+
+<!-- ═══════════════ SIDEBAR ═══════════════ -->
+<nav class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-title">吉他自由之路</div>
+    <div class="logo-sub">以音阶为核心的完整体系</div>
+  </div>
+
+  <div class="nav-section">核心原则</div>
+  <a class="nav-item active" href="#principle">
+    <span class="nav-num" style="background:rgba(255,255,255,0.1);">✦</span>
+    一张地图，五个层次
+  </a>
+
+  <div class="nav-section">五个阶段</div>
+  <a class="nav-item" href="#stage1">
+    <span class="nav-num" style="background:#1a5fa820;color:#6aa0d4;">1</span>
+    认音 · 建立地图
+  </a>
+  <a class="nav-item" href="#stage2">
+    <span class="nav-num" style="background:#4a42b020;color:#9088e0;">2</span>
+    和弦 · 音程推导
+  </a>
+  <a class="nav-item" href="#stage3">
+    <span class="nav-num" style="background:#0d6b5220;color:#4ab898;">3</span>
+    旋律 · 扒歌听音
+  </a>
+  <a class="nav-item" href="#stage4">
+    <span class="nav-num" style="background:#7a480820;color:#c88040;">4</span>
+    即兴 · 加花变化
+  </a>
+  <a class="nav-item" href="#stage5">
+    <span class="nav-num" style="background:#325c1020;color:#78b030;">5</span>
+    指弹 · 三层合一
+  </a>
+
+  <div class="nav-section">参考资料</div>
+  <a class="nav-item" href="#practice-plan">
+    <span class="nav-num" style="background:rgba(255,255,255,0.1);">▸</span>
+    每日练习计划
+  </a>
+  <a class="nav-item" href="#quick-ref">
+    <span class="nav-num" style="background:rgba(255,255,255,0.1);">▸</span>
+    快速参考表
+  </a>
+
+  <div class="sidebar-footer">
+    每天20分钟出声音<br>
+    比每天2小时手指操有效
+  </div>
+</nav>
+
+<!-- ═══════════════ MAIN ═══════════════ -->
+<main class="main">
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-tag">木吉他自学完整体系</div>
+  <h1>吉他<span>自由</span>之路</h1>
+  <p class="hero-desc">
+    一把木吉他，听到任何一首歌，就能即兴弹旋律、弹和声、加花、指弹。
+    不靠记形状，靠听音程。这套方法的终点，是让吉他真正成为你的乐器。
+  </p>
+  <div class="hero-goals">
+    <div class="hero-goal">
+      <span class="g-num">1</span>
+      快速找到任何调的任何和弦
+    </div>
+    <div class="hero-goal">
+      <span class="g-num">2</span>
+      听到旋律能快速扒出来
+    </div>
+    <div class="hero-goal">
+      <span class="g-num">3</span>
+      即兴改编前奏间奏加花
+    </div>
+    <div class="hero-goal">
+      <span class="g-num">4</span>
+      即兴指弹：和声旋律同时
+    </div>
+  </div>
+</section>
+
+<!-- Content -->
+<div class="content">
+
+<!-- ═══ PRINCIPLE ═══ -->
+<section class="section" id="principle">
+  <div class="section-header">
+    <div class="stage-num" style="background:var(--purple-l);color:var(--purple);">✦</div>
+    <div>
+      <h2>核心原则</h2>
+      <div class="h2-sub">在开始之前，先理解这两件事</div>
+    </div>
+  </div>
+
+  <div class="rule-callout">
+    <div class="rc-title">最重要的一条</div>
+    <div class="rc-text">
+      调定了 → 音阶定了 → 级数定了 → 和弦定了。<br>
+      这是<em>同一件事的四个说法</em>，不是四件事。
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="col-card bg-coral-l">
+      <div class="cc-title" style="color:var(--coral);">❌ 形状记忆（你现在）</div>
+      <ul style="color:var(--coral);">
+        <li>记住的是手型轮廓</li>
+        <li>离开那个区域就迷路</li>
+        <li>换调要重背一套形状</li>
+        <li>手在弹，脑子是空的</li>
+        <li>弹了十年不知道弹了什么音</li>
+      </ul>
+    </div>
+    <div class="col-card bg-teal-l">
+      <div class="cc-title" style="color:var(--teal);">✓ 音程记忆（目标状态）</div>
+      <ul style="color:var(--teal);">
+        <li>记住的是音和音的关系</li>
+        <li>整张指板都是地图</li>
+        <li>换调只是平移，不用重背</li>
+        <li>耳朵在听，手跟着走</li>
+        <li>知道每个音是几级，为什么好听</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="principle">
+    <div class="p-title">唯一的练习规则</div>
+    <p>每次拿起吉他，<strong>必须出声音</strong>——哼出来，唱出来，嘴里小声跟着走都算。<br>
+    不出声 = 手指操。出声 = 在学音乐。<br>
+    这一条比下面所有内容加起来都重要。</p>
+  </div>
+
+  <h3>C大调：你今天就要熟悉的这张地图</h3>
+  <p>先用 C 调把整套逻辑建立起来。C 调练通了，换任何调只是把地图整体平移——不需要重新学。</p>
+
+  <div class="scale-grid">
+    <div class="scale-note" style="background:var(--blue-l);border-color:var(--blue-m);">
+      <div class="sn-deg c-blue">1</div>
+      <div class="sn-name c-blue">C</div>
+      <div class="sn-desc" style="color:var(--blue);">根音 稳定</div>
+    </div>
+    <div class="scale-note" style="background:var(--purple-l);border-color:var(--purple-m);">
+      <div class="sn-deg c-purple">2</div>
+      <div class="sn-name c-purple">D</div>
+      <div class="sn-desc" style="color:var(--purple);">过渡 流动</div>
+    </div>
+    <div class="scale-note" style="background:var(--teal-l);border-color:var(--teal-m);">
+      <div class="sn-deg c-teal">3</div>
+      <div class="sn-name c-teal">E</div>
+      <div class="sn-desc" style="color:var(--teal);">色彩 明亮</div>
+    </div>
+    <div class="scale-note" style="background:var(--amber-l);border-color:var(--amber-m);">
+      <div class="sn-deg c-amber">4</div>
+      <div class="sn-name c-amber">F</div>
+      <div class="sn-desc" style="color:var(--amber);">张力↑ 悬念</div>
+    </div>
+    <div class="scale-note" style="background:var(--blue-l);border-color:var(--blue-m);">
+      <div class="sn-deg c-blue">5</div>
+      <div class="sn-name c-blue">G</div>
+      <div class="sn-desc" style="color:var(--blue);">支撑 稳定</div>
+    </div>
+    <div class="scale-note" style="background:var(--purple-l);border-color:var(--purple-m);">
+      <div class="sn-deg c-purple">6</div>
+      <div class="sn-name c-purple">A</div>
+      <div class="sn-desc" style="color:var(--purple);">情绪 柔和</div>
+    </div>
+    <div class="scale-note" style="background:var(--coral-l);border-color:var(--coral);">
+      <div class="sn-deg" style="color:var(--coral);">7</div>
+      <div class="sn-name" style="color:var(--coral);">B</div>
+      <div class="sn-desc" style="color:var(--coral);">导音 回家</div>
+    </div>
+  </div>
+
+  <div class="accent-block bg-amber-l" style="border-color:var(--amber);">
+    <strong style="color:var(--amber);">五声音阶（入门安全网）</strong><br>
+    <span style="font-size:13px;color:var(--amber);">去掉 4 和 7，只用 <strong>1 · 2 · 3 · 5 · 6</strong>，随便走都不出怪音。大多数流行民谣旋律80%以上的音在这5个音里。先用五声练即兴，再慢慢加回4和7。</span>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══ STAGE 1 ═══ -->
+<section class="section" id="stage1">
+  <div class="section-header">
+    <div class="stage-num" style="background:var(--blue-l);color:var(--blue);">1</div>
+    <div>
+      <h2>认音 — 建立指板地图</h2>
+      <div class="h2-sub">2–4周 · 每天10分钟 · 替代所有 box pattern</div>
+    </div>
+  </div>
+
+  <p>你现在的问题是：<strong>指板在你眼里是一块没有意义的黑板</strong>。你记住的是「这里按三个手指就是Am」，但不知道这三个手指下面是什么音。这一阶段的目标，就是给指板上每个位置贴上级数标签。</p>
+
+  <h3>1.1 · 单弦走级数（最重要的练习）</h3>
+
+  <div class="block">
+    <div class="b-title">
+      <span class="b-tag" style="background:var(--blue-l);color:var(--blue);">每天做法</span>
+      在一根弦上，从开放弦走到12品
+    </div>
+    <ol>
+      <li>拿起吉他，先选 A 弦（5弦）</li>
+      <li>从开放弦开始，每品每品往右拨</li>
+      <li>每碰到一个 C 调的音，就哼出它的级数「一、二、三……」</li>
+      <li>不是音名（不说C、D、E），只说级数</li>
+      <li>今天只管 A 弦。明天换 D 弦。后天换 G 弦。以此类推。</li>
+    </ol>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>弦</th><th>开放音</th><th>C调级数</th><th>关键品位对照</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>E (6弦)</strong></td>
+          <td><span class="pill" style="background:var(--teal-l);color:var(--teal);">3级 E</span></td>
+          <td class="td-deg">3</td>
+          <td>1品=4级F · 3品=5级G · 5品=6级A · 7品=7级B · 8品=1级C</td>
+        </tr>
+        <tr>
+          <td><strong>A (5弦)</strong></td>
+          <td><span class="pill" style="background:var(--purple-l);color:var(--purple);">6级 A</span></td>
+          <td class="td-deg">6</td>
+          <td>2品=7级B · 3品=1级C · 5品=2级D · 7品=3级E · 10品=5级G</td>
+        </tr>
+        <tr>
+          <td><strong>D (4弦)</strong></td>
+          <td><span class="pill" style="background:var(--purple-l);color:var(--purple);">2级 D</span></td>
+          <td class="td-deg">2</td>
+          <td>2品=3级E · 3品=4级F · 5品=5级G · 7品=6级A · 9品=7级B · 10品=1级C</td>
+        </tr>
+        <tr>
+          <td><strong>G (3弦)</strong></td>
+          <td><span class="pill" style="background:var(--blue-l);color:var(--blue);">5级 G</span></td>
+          <td class="td-deg">5</td>
+          <td>2品=6级A · 4品=7级B · 5品=1级C · 7品=2级D · 9品=3级E</td>
+        </tr>
+        <tr>
+          <td><strong>B (2弦)</strong></td>
+          <td><span class="pill" style="background:var(--coral-l);color:var(--coral);">7级 B</span></td>
+          <td class="td-deg">7</td>
+          <td>1品=1级C · 3品=2级D · 5品=3级E · 6品=4级F · 8品=5级G · 10品=6级A</td>
+        </tr>
+        <tr>
+          <td><strong>e (1弦)</strong></td>
+          <td><span class="pill" style="background:var(--teal-l);color:var(--teal);">3级 E</span></td>
+          <td class="td-deg">3</td>
+          <td>和6弦完全一样，高两个八度</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="goal-box bg-blue-l" style="border-color:var(--blue-m);">
+    <span class="g-label" style="background:var(--blue);color:#fff;">解锁</span>
+    <p class="c-blue">指板不再是一块黑板，每个位置有了名字（级数）。六根弦都走完之后，C调地图就建好了。</p>
+  </div>
+
+  <h3>1.2 · 同音多个家 — 跨弦找同级</h3>
+
+  <p>超过八度找不到，是因为你只认识每个音「第一个家」，不知道它在更高的地方还有「第二个家」「第三个家」。</p>
+
+  <div class="rule-callout">
+    <div class="rc-title">唯一要背的跨弦规律</div>
+    <div class="rc-text">
+      往下一根弦 + 右移 <em>5品</em> = 同一个音<br>
+      唯一例外：G弦到B弦（3弦到2弦）只移 <em>4品</em>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="b-title">练法示例：追1级C走遍全指板</div>
+    <p style="font-size:13px;color:var(--ink2);">
+      A弦3品(C) → D弦8品(C) → G弦5品(C) → B弦1品(C) → e弦8品(C)<br>
+      每跳一次哼一声「一」。一周之内，超过八度找不到的问题自动消失。
+    </p>
+  </div>
+
+  <div class="goal-box bg-blue-l" style="border-color:var(--blue-m);">
+    <span class="g-label" style="background:var(--blue);color:#fff;">解锁</span>
+    <p class="c-blue">超过八度也找得到。地图从「一块区域」变成「整张指板」。</p>
+  </div>
+
+  <h3>1.3 · 3个音游戏 — 第一次有音乐感</h3>
+
+  <div class="block">
+    <div class="b-title">规则：只用 1级、3级、5级</div>
+    <ul>
+      <li>按住 C 和弦，拇指拨低音 C（A弦3品）</li>
+      <li>其他手指只在 1、3、5 三个音上随便戳</li>
+      <li>1级=A弦3品，3级=D弦2品，5级=A弦10品或G弦开放</li>
+      <li><strong>边戳边哼，没有对错，就是玩</strong></li>
+      <li>音少了，脑子才会开始听。音一多，脑子忙着找位置，耳朵就关掉了</li>
+    </ul>
+  </div>
+
+  <div class="accent-block bg-teal-l" style="border-color:var(--teal-m);">
+    <strong class="c-teal">第二周：加入 2级和 6级，变成五声</strong><br>
+    <span style="font-size:13px;color:var(--teal);">在1-3-5基础上加入2级(D)和6级(A)，共5个音。五声音阶在任何位置随便走都好听，这是你即兴的第一张安全网。两周之后，对着 C — Am 循环，你能游走不出怪音。</span>
+  </div>
+
+  <div class="goal-box bg-blue-l" style="border-color:var(--blue-m);">
+    <span class="g-label" style="background:var(--blue);color:#fff;">解锁</span>
+    <p class="c-blue">第一次感受到「我在弹音，不是在弹形状」。这个感觉出现了，你就走上正轨了。</p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══ STAGE 2 ═══ -->
+<section class="section" id="stage2">
+  <div class="section-header">
+    <div class="stage-num" style="background:var(--purple-l);color:var(--purple);">2</div>
+    <div>
+      <h2>和弦 — 从音程推导，不背形状</h2>
+      <div class="h2-sub">3–4周 · 一个公式推导所有和弦</div>
+    </div>
+  </div>
+
+  <p>和弦不是形状，是音程关系。<strong>大三和弦永远是：根音 + 大三度 + 纯五度</strong>。这个关系在任何调、任何把位都一样。理解了这一点，你不需要背不同的形状，你只需要找到根音，然后推算。</p>
+
+  <h3>2.1 · 和弦音程公式</h3>
+
+  <div class="formula-box">
+    <div class="fb-title">三和弦构成方式（半音数）</div>
+    <div class="formula-line">
+      <span class="fl-label">大三和弦（明亮）</span>
+      <div class="interval-node"><div class="in-deg">根</div><div class="in-semi">0品</div></div>
+      <span class="interval-arrow">──+4──→</span>
+      <div class="interval-node" style="background:var(--blue-l)"><div class="in-deg c-blue">大三</div><div class="in-semi">+4品</div></div>
+      <span class="interval-arrow">──+3──→</span>
+      <div class="interval-node" style="background:var(--blue-l)"><div class="in-deg c-blue">纯五</div><div class="in-semi">+7品</div></div>
+    </div>
+    <div class="formula-line">
+      <span class="fl-label">小三和弦（柔和）</span>
+      <div class="interval-node"><div class="in-deg">根</div><div class="in-semi">0品</div></div>
+      <span class="interval-arrow">──+3──→</span>
+      <div class="interval-node" style="background:var(--purple-l)"><div class="in-deg c-purple">小三</div><div class="in-semi">+3品</div></div>
+      <span class="interval-arrow">──+4──→</span>
+      <div class="interval-node" style="background:var(--purple-l)"><div class="in-deg c-purple">纯五</div><div class="in-semi">+7品</div></div>
+    </div>
+    <div class="formula-line">
+      <span class="fl-label">属七和弦（张力强）</span>
+      <div class="interval-node"><div class="in-deg">根</div><div class="in-semi">0品</div></div>
+      <span class="interval-arrow">+4→</span>
+      <div class="interval-node" style="background:var(--amber-l)"><div class="in-deg c-amber">大三</div></div>
+      <span class="interval-arrow">+3→</span>
+      <div class="interval-node" style="background:var(--amber-l)"><div class="in-deg c-amber">纯五</div></div>
+      <span class="interval-arrow">+3→</span>
+      <div class="interval-node" style="background:var(--amber-l)"><div class="in-deg c-amber">小七</div><div class="in-semi">+10品</div></div>
+    </div>
+  </div>
+
+  <h3>2.2 · C调自然和弦完整表</h3>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>和弦</th><th>级数</th><th>性质</th><th>组成音（级数）</th><th>旋律特点</th><th>常见用法</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>C</strong></td>
+          <td class="td-deg">I</td>
+          <td><span class="pill" style="background:var(--blue-l);color:var(--blue);">大三</span></td>
+          <td><span class="pill bg-blue-l" style="color:var(--blue);">1</span><span class="pill bg-teal-l" style="color:var(--teal);">3</span><span class="pill bg-blue-l" style="color:var(--blue);">5</span></td>
+          <td>「家」，最稳定</td>
+          <td>开头、结尾</td>
+        </tr>
+        <tr>
+          <td><strong>Dm</strong></td>
+          <td class="td-deg">ii</td>
+          <td><span class="pill" style="background:var(--purple-l);color:var(--purple);">小三</span></td>
+          <td><span class="pill bg-purple-l" style="color:var(--purple);">2</span><span class="pill bg-amber-l" style="color:var(--amber);">4</span><span class="pill bg-purple-l" style="color:var(--purple);">6</span></td>
+          <td>柔和，有点忧郁</td>
+          <td>251的2级，过渡</td>
+        </tr>
+        <tr>
+          <td><strong>Em</strong></td>
+          <td class="td-deg">iii</td>
+          <td><span class="pill" style="background:var(--purple-l);color:var(--purple);">小三</span></td>
+          <td><span class="pill bg-teal-l" style="color:var(--teal);">3</span><span class="pill bg-blue-l" style="color:var(--blue);">5</span><span class="pill bg-coral-l" style="color:var(--coral);">7</span></td>
+          <td>淡淡忧伤</td>
+          <td>代替C或Am</td>
+        </tr>
+        <tr>
+          <td><strong>F</strong></td>
+          <td class="td-deg">IV</td>
+          <td><span class="pill" style="background:var(--blue-l);color:var(--blue);">大三</span></td>
+          <td><span class="pill bg-amber-l" style="color:var(--amber);">4</span><span class="pill bg-purple-l" style="color:var(--purple);">6</span><span class="pill bg-blue-l" style="color:var(--blue);">1</span></td>
+          <td>4是张力音，有悬念</td>
+          <td>1645的4级</td>
+        </tr>
+        <tr>
+          <td><strong>G</strong></td>
+          <td class="td-deg">V</td>
+          <td><span class="pill" style="background:var(--blue-l);color:var(--blue);">大三</span></td>
+          <td><span class="pill bg-blue-l" style="color:var(--blue);">5</span><span class="pill bg-coral-l" style="color:var(--coral);">7</span><span class="pill bg-purple-l" style="color:var(--purple);">2</span></td>
+          <td>7是导音，最想回C</td>
+          <td>回C前的准备</td>
+        </tr>
+        <tr>
+          <td><strong>Am</strong></td>
+          <td class="td-deg">vi</td>
+          <td><span class="pill" style="background:var(--purple-l);color:var(--purple);">小三</span></td>
+          <td><span class="pill bg-purple-l" style="color:var(--purple);">6</span><span class="pill bg-blue-l" style="color:var(--blue);">1</span><span class="pill bg-teal-l" style="color:var(--teal);">3</span></td>
+          <td>和C共享1和3，最顺</td>
+          <td>1645的6级</td>
+        </tr>
+        <tr>
+          <td><strong>G7</strong></td>
+          <td class="td-deg">V7</td>
+          <td><span class="pill" style="background:var(--amber-l);color:var(--amber);">属七</span></td>
+          <td><span class="pill bg-blue-l" style="color:var(--blue);">5</span><span class="pill bg-coral-l" style="color:var(--coral);">7</span><span class="pill bg-purple-l" style="color:var(--purple);">2</span><span class="pill bg-amber-l" style="color:var(--amber);">4</span></td>
+          <td>加了4级，回家感极强</td>
+          <td>251结尾，解决到C</td>
+        </tr>
+        <tr>
+          <td><strong>Bdim</strong></td>
+          <td class="td-deg">vii°</td>
+          <td><span class="pill" style="background:var(--coral-l);color:var(--coral);">减三</span></td>
+          <td><span class="pill bg-coral-l" style="color:var(--coral);">7</span><span class="pill bg-purple-l" style="color:var(--purple);">2</span><span class="pill bg-amber-l" style="color:var(--amber);">4</span></td>
+          <td>最不稳定，张力最大</td>
+          <td>少用，特殊效果</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>2.3 · 快速找和弦的三步法</h3>
+
+  <div class="steps">
+    <div class="step-card">
+      <div class="step-num-circle" style="background:var(--purple-l);color:var(--purple);">1</div>
+      <div class="step-content">
+        <div class="sc-title">确定根音在哪</div>
+        <div class="sc-desc">
+          想弹什么和弦，先找根音在哪根弦哪个品位。参照上面的弦级数表。<br>
+          <strong>示例：</strong>想弹 F（4级）→ F 在 E弦1品 或 A弦8品。选一个方便的位置。
+        </div>
+      </div>
+    </div>
+    <div class="step-card">
+      <div class="step-num-circle" style="background:var(--purple-l);color:var(--purple);">2</div>
+      <div class="step-content">
+        <div class="sc-title">判断大三还是小三</div>
+        <div class="sc-desc">
+          C调规律：<strong>I、IV、V = 大三（明亮）；ii、iii、vi = 小三（柔和）；V7 = 属七（张力）</strong><br>
+          F是4级=IV级，所以是大三和弦。
+        </div>
+      </div>
+    </div>
+    <div class="step-card">
+      <div class="step-num-circle" style="background:var(--purple-l);color:var(--purple);">3</div>
+      <div class="step-content">
+        <div class="sc-title">从根音叠音程</div>
+        <div class="sc-desc">
+          大三：根音右移4品=三音，根音右移7品=五音（可以在同一根弦，也可以换弦）<br>
+          <strong>F大三：</strong>E弦1品(F) → E弦5品(A) → E弦8品(C) → F和弦三音找到
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h3>2.4 · 可移调形状 — 一个形状走遍全调</h3>
+
+  <div class="block">
+    <div class="b-title">小三和弦形状（Am形）平移</div>
+    <p style="font-size:13px;color:var(--ink2);margin-bottom:8px;">你已经会的 Am 形状，本质是小三和弦的音程关系（根音+小三度+纯五度）。把它平移到任何品位，根音换了，音程关系没变。</p>
+    <div class="progression">
+      <div class="prog-chord">
+        <div class="pc-name">Am</div>
+        <div class="pc-deg">vi · 根音开放A</div>
+        <div class="pc-notes">6 · 1 · 3</div>
+      </div>
+      <span class="prog-arrow">→+2</span>
+      <div class="prog-chord">
+        <div class="pc-name">Bm</div>
+        <div class="pc-deg">ii · 根音2品</div>
+        <div class="pc-notes">7 · 2 · 4</div>
+      </div>
+      <span class="prog-arrow">→+2</span>
+      <div class="prog-chord">
+        <div class="pc-name">Cm</div>
+        <div class="pc-deg">· 根音3品</div>
+      </div>
+      <span class="prog-arrow">→+2</span>
+      <div class="prog-chord">
+        <div class="pc-name">Dm</div>
+        <div class="pc-deg">ii · 根音5品</div>
+        <div class="pc-notes">2 · 4 · 6</div>
+      </div>
+      <span class="prog-arrow">→+2</span>
+      <div class="prog-chord">
+        <div class="pc-name">Em</div>
+        <div class="pc-deg">iii · 根音7品</div>
+        <div class="pc-notes">3 · 5 · 7</div>
+      </div>
+    </div>
+    <p style="font-size:13px;color:var(--ink3);">同理，大三和弦（E形或A形横按）也是一个形状走遍所有大三和弦，原理完全一样。</p>
+  </div>
+
+  <div class="goal-box bg-purple-l" style="border-color:var(--purple-m);">
+    <span class="g-label" style="background:var(--purple);color:#fff;">解锁</span>
+    <p class="c-purple">不再需要单独背每个和弦的形状。所有和弦是同一件事的平移，换调也一样。</p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══ STAGE 3 ═══ -->
+<section class="section" id="stage3">
+  <div class="section-header">
+    <div class="stage-num" style="background:var(--teal-l);color:var(--teal);">3</div>
+    <div>
+      <h2>旋律 — 扒歌、找音、唱出来</h2>
+      <div class="h2-sub">4–6周 · 耳朵是主角，吉他只是跟着走</div>
+    </div>
+  </div>
+
+  <p>键盘手能快速弹出旋律，不是因为他练了更多，是因为他<strong>听到音就知道在哪里</strong>。吉他指板是线性的，和钢琴一样，但你还没建立「听到音 → 知道级数 → 找到位置」这条反射弧。这一阶段就是建立这条反射弧。</p>
+
+  <h3>3.1 · 扒旋律的正确方法</h3>
+
+  <div class="steps">
+    <div class="step-card">
+      <div class="step-num-circle" style="background:var(--teal-l);color:var(--teal);">1</div>
+      <div class="step-content">
+        <div class="sc-title">不拿琴，先哼旋律</div>
+        <div class="sc-desc">选一首会唱的简单歌，闭上眼睛只哼主旋律。目的是让耳朵先进入状态，不要让眼睛（指板）干扰耳朵。</div>
+      </div>
+    </div>
+    <div class="step-card">
+      <div class="step-num-circle" style="background:var(--teal-l);color:var(--teal);">2</div>
+      <div class="step-content">
+        <div class="sc-title">哼第一个音，在五声里找</div>
+        <div class="sc-desc">
+          哼出旋律第一个音，在吉他上找到它。<strong>先在五声（1·2·3·5·6）里找</strong>，命中率超80%。<br>
+          找到之后停下来：这个音是几级？说出来。
+        </div>
+      </div>
+    </div>
+    <div class="step-card">
+      <div class="step-num-circle" style="background:var(--teal-l);color:var(--teal);">3</div>
+      <div class="step-content">
+        <div class="sc-title">一个音一个音推进</div>
+        <div class="sc-desc">
+          不追速度，每个音都要确认是几级。找到一个，哼下一个，找到，再哼。<br>
+          <strong>不允许跳过「这是几级」这一步</strong>——这步省了，就退化回手指操。
+        </div>
+      </div>
+    </div>
+    <div class="step-card">
+      <div class="step-num-circle" style="background:var(--teal-l);color:var(--teal);">4</div>
+      <div class="step-content">
+        <div class="sc-title">左手按和弦，右手弹旋律</div>
+        <div class="sc-desc">
+          找到旋律之后，左手按住对应和弦，右手弹旋律音。两件事同时发生。<br>
+          这就是指弹的雏形，<strong>今天就可以开始</strong>，不需要等到任何阶段「学完」。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h3>3.2 · 推荐练习曲目（按难度）</h3>
+
+  <div class="block">
+    <div class="b-title">扒歌顺序建议</div>
+    <ul>
+      <li><strong>第一周：</strong>儿歌或超简单旋律（小星星、生日歌）——旋律音少，几乎全在五声里</li>
+      <li><strong>第二三周：</strong>你会唱的简单流行歌，选旋律音不太密集的副歌</li>
+      <li><strong>第四周起：</strong>选一首你喜欢的歌，把它的旋律完整扒出来，同时弹出和弦</li>
+    </ul>
+  </div>
+
+  <h3>3.3 · 旋律 + 和弦同时 — 指弹雏形</h3>
+
+  <div class="hand-diagram">
+    <div class="finger-card" style="background:var(--blue-l);border-color:var(--blue-m);">
+      <div class="fc-finger c-blue">拇指</div>
+      <div class="fc-role c-blue">和弦根音<br>低音锚点</div>
+      <div class="fc-example c-blue">A弦3品=C<br>固定拨</div>
+    </div>
+    <div class="finger-card" style="background:var(--purple-l);border-color:var(--purple-m);">
+      <div class="fc-finger c-purple">食指</div>
+      <div class="fc-role c-purple">旋律线<br>在地图上走</div>
+      <div class="fc-example c-purple">跟着耳朵<br>找旋律音</div>
+    </div>
+    <div class="finger-card" style="background:var(--paper2);border-color:var(--border);">
+      <div class="fc-finger" style="color:var(--ink3);">中/无名指</div>
+      <div class="fc-role" style="color:var(--ink3);">（暂时按和弦<br>或闲置）</div>
+      <div class="fc-example" style="color:var(--ink4);">进入阶段5<br>再分配任务</div>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="b-title">练习方式</div>
+    <p style="font-size:13px;color:var(--ink2);">对着 C — Am — F — G 循环：</p>
+    <ul>
+      <li>拇指按节奏拨对应和弦的根音（C弦时拨A弦3品，Am时拨A弦开放……）</li>
+      <li>食指在 C 调五声地图上即兴走旋律</li>
+      <li><strong>慢到能同时听到「低音层」和「旋律层」两条线</strong>，再考虑加速</li>
+      <li>两件事同时发生了，就是你想要的感觉</li>
+    </ul>
+  </div>
+
+  <div class="goal-box bg-teal-l" style="border-color:var(--teal-m);">
+    <span class="g-label" style="background:var(--teal);color:#fff;">解锁</span>
+    <p class="c-teal">听到旋律15分钟内能弹出来。扒歌从「靠运气」变成「有方法」。第一次感觉到吉他在「说话」。</p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══ STAGE 4 ═══ -->
+<section class="section" id="stage4">
+  <div class="section-header">
+    <div class="stage-num" style="background:var(--amber-l);color:var(--amber);">4</div>
+    <div>
+      <h2>即兴 — 加花、变和弦、251</h2>
+      <div class="h2-sub">持续进行 · 同一首歌每次弹都不一样</div>
+    </div>
+  </div>
+
+  <p>到了这一阶段，你已经有了地图、有了和弦、有了旋律。接下来要做的，是让这些东西「活」起来——不是照着固定路线走，而是即兴地做出选择。</p>
+
+  <h3>4.1 · 加花 — 只是两个音之间的事</h3>
+
+  <div class="rule-callout">
+    <div class="rc-title">加花的本质</div>
+    <div class="rc-text">
+      在落到目标音之前，先经过它<em>旁边</em>的一个音。<br>
+      先弹张力音，再落到稳定音。就这一个动作。
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>动作</th><th>张力音→目标音</th><th>距离</th><th>听感</th><th>常用场景</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>上行半音</strong></td>
+          <td class="td-deg">7级 → 1级</td>
+          <td>1个半音</td>
+          <td>强烈「回家」感</td>
+          <td>结束句、回到C之前</td>
+        </tr>
+        <tr>
+          <td><strong>下行全音</strong></td>
+          <td class="td-deg">2级 → 1级</td>
+          <td>2个半音</td>
+          <td>柔和结束感</td>
+          <td>旋律句收尾</td>
+        </tr>
+        <tr>
+          <td><strong>下行半音</strong></td>
+          <td class="td-deg">4级 → 3级</td>
+          <td>1个半音</td>
+          <td>甜味，流行感</td>
+          <td>副歌、高潮段落</td>
+        </tr>
+        <tr>
+          <td><strong>下行全音</strong></td>
+          <td class="td-deg">6级 → 5级</td>
+          <td>2个半音</td>
+          <td>稳定落地感</td>
+          <td>Am→G过渡</td>
+        </tr>
+        <tr>
+          <td><strong>上行半音</strong></td>
+          <td class="td-deg">升5→ 6级</td>
+          <td>1个半音</td>
+          <td>有点蓝调感</td>
+          <td>五声加花</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="block">
+    <div class="b-title">和弦之间加花：C → Am 的连接</div>
+    <p style="font-size:13px;color:var(--ink2);">弹完C和弦，进入Am之前，右手走一条下行线：</p>
+    <div class="progression" style="justify-content:flex-start;">
+      <div class="prog-chord"><div class="pc-name" style="color:var(--teal);">C和弦</div><div class="pc-deg">按住不动</div></div>
+      <span class="prog-arrow">→</span>
+      <div class="prog-chord prog-highlight"><div class="pc-name">E(3)</div><div class="pc-deg">右手弹</div></div>
+      <span class="prog-arrow">→</span>
+      <div class="prog-chord prog-highlight"><div class="pc-name">D(2)</div></div>
+      <span class="prog-arrow">→</span>
+      <div class="prog-chord prog-highlight"><div class="pc-name">C(1)</div></div>
+      <span class="prog-arrow">→</span>
+      <div class="prog-chord prog-highlight"><div class="pc-name">B(7)</div></div>
+      <span class="prog-arrow">滑入</span>
+      <div class="prog-chord"><div class="pc-name" style="color:var(--purple);">Am(6)</div><div class="pc-deg">新和弦根音</div></div>
+    </div>
+    <p style="font-size:12px;color:var(--ink3);margin-top:8px;">一条下行音阶线，自然连接两个和弦。就这一招，99%的吉他加花都在做这件事。</p>
+  </div>
+
+  <h3>4.2 · 251进行 — 最强的「回家」套路</h3>
+
+  <div class="block">
+    <div class="b-title">什么是251</div>
+    <p style="font-size:13px;color:var(--ink2);">ii级 → V级 → I级，C调就是 <strong>Dm → G → C</strong></p>
+    <p style="font-size:13px;color:var(--ink2);">为什么好用：2级（Dm）有想往5级走的张力，5级（G）有强烈想回1级（C）的张力。两个张力叠起来，解决到C时特别爽。这是全世界流行音乐最常用的进行。</p>
+  </div>
+
+  <div class="block">
+    <div class="b-title">即兴插入251的方法</div>
+    <p style="font-size:13px;color:var(--ink2);margin-bottom:10px;">在1645某个要回到C的地方，插入 Dm → G 过渡：</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+      <div style="background:var(--paper);border:1px solid var(--border);border-radius:8px;padding:14px;">
+        <div style="font-size:11px;color:var(--ink3);margin-bottom:8px;">原始版本</div>
+        <div class="progression" style="gap:6px;">
+          <div class="prog-chord"><div class="pc-name" style="font-size:15px;">C</div></div>
+          <span class="prog-arrow" style="font-size:14px;">—</span>
+          <div class="prog-chord"><div class="pc-name" style="font-size:15px;">Am</div></div>
+          <span class="prog-arrow" style="font-size:14px;">—</span>
+          <div class="prog-chord"><div class="pc-name" style="font-size:15px;">F</div></div>
+          <span class="prog-arrow" style="font-size:14px;">—</span>
+          <div class="prog-chord"><div class="pc-name" style="font-size:15px;">C</div></div>
+        </div>
+      </div>
+      <div style="background:var(--amber-l);border:1px solid var(--amber-m);border-radius:8px;padding:14px;">
+        <div style="font-size:11px;color:var(--amber);margin-bottom:8px;">加入251变化版</div>
+        <div class="progression" style="gap:4px;background:transparent;border:none;padding:0;">
+          <div class="prog-chord"><div class="pc-name" style="font-size:14px;">C</div></div>
+          <span class="prog-arrow" style="font-size:12px;">—</span>
+          <div class="prog-chord"><div class="pc-name" style="font-size:14px;">Am</div></div>
+          <span class="prog-arrow" style="font-size:12px;">—</span>
+          <div class="prog-chord"><div class="pc-name" style="font-size:14px;">F</div></div>
+          <span class="prog-arrow" style="font-size:12px;">—</span>
+          <div class="prog-chord prog-highlight"><div class="pc-name" style="font-size:14px;">Dm</div></div>
+          <span class="prog-arrow" style="font-size:12px;">—</span>
+          <div class="prog-chord prog-highlight"><div class="pc-name" style="font-size:14px;">G</div></div>
+          <span class="prog-arrow" style="font-size:12px;">—</span>
+          <div class="prog-chord"><div class="pc-name" style="font-size:14px;">C</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="collapsible">
+    <div class="coll-header" onclick="toggleColl(this)">
+      <div>
+        <div class="coll-title">更多和弦变化技巧</div>
+        <div class="coll-sub">属七和弦 · 代理和弦 · 借用和弦</div>
+      </div>
+      <span class="coll-icon">▼</span>
+    </div>
+    <div class="coll-body">
+      <div class="block">
+        <div class="b-title">属七和弦（G7）</div>
+        <p style="font-size:13px;color:var(--ink2);">G 改成 G7（在G和弦里加入4级音F），回家感更强，更有爵士味。G7 = 5·7·2·4，比G多了一个4级音，这个4级音有强烈想往下解决到3级（E）的倾向，所以听起来特别想回到C。</p>
+      </div>
+      <div class="block">
+        <div class="b-title">代理和弦</div>
+        <p style="font-size:13px;color:var(--ink2);">和弦之间共享音越多，替换越自然。C和Am共享1级和3级，所以可以互相代替。F和Dm共享4级和6级，也可以互换。改变情绪但不破坏调性。</p>
+      </div>
+      <div class="block">
+        <div class="b-title">经过和弦</div>
+        <p style="font-size:13px;color:var(--ink2);">在两个和弦之间插入一个经过性的和弦，让过渡更平滑。比如 C → F 之间插入 Em（C和Em共享两个音，Em和F也共享两个音），就变成 C → Em → F，听起来更有层次。</p>
+      </div>
+    </div>
+  </div>
+
+  <h3>4.3 · 即兴改编：前奏、间奏、加花</h3>
+
+  <div class="steps">
+    <div class="step-card">
+      <div class="step-num-circle" style="background:var(--amber-l);color:var(--amber);">前</div>
+      <div class="step-content">
+        <div class="sc-title">前奏：用和弦进行 + 即兴旋律线</div>
+        <div class="sc-desc">用歌曲的和弦进行做背景，上面走一条旋律线（五声音阶），不需要照着歌唱。只要在调里，随便走都不出错。可以很简单，就几个音来回，有情绪就够了。</div>
+      </div>
+    </div>
+    <div class="step-card">
+      <div class="step-num-circle" style="background:var(--amber-l);color:var(--amber);">间</div>
+      <div class="step-content">
+        <div class="sc-title">间奏：五声即兴填充</div>
+        <div class="sc-desc">歌唱完一段，空出几小节，用五声即兴填。左手跟着和弦走，右手在地图上游。不需要提前设计，<strong>听着弹</strong>就好——弹了一个音，听一下，再走下一个。</div>
+      </div>
+    </div>
+    <div class="step-card">
+      <div class="step-num-circle" style="background:var(--amber-l);color:var(--amber);">花</div>
+      <div class="step-content">
+        <div class="sc-title">伴奏加花：在空拍填充邻音</div>
+        <div class="sc-desc">唱完一句歌词，在空拍里加一两个音填充。方法：找到下一个和弦的根音，从旁边的音（上方或下方邻音）滑进去。比如下一拍是Am，就从B(7级)滑入A(6级)。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="goal-box bg-amber-l" style="border-color:var(--amber-m);">
+    <span class="g-label" style="background:var(--amber);color:#fff;">解锁</span>
+    <p class="c-amber">同一首歌每次弹都不一样。这就是「玩」音乐，不是「背」音乐。你开始有了创作的感觉。</p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══ STAGE 5 ═══ -->
+<section class="section" id="stage5">
+  <div class="section-header">
+    <div class="stage-num" style="background:var(--green-l);color:var(--green);">5</div>
+    <div>
+      <h2>即兴指弹 — 三层同时</h2>
+      <div class="h2-sub">持续 · 一把木吉他顶三把 · 这就是终点</div>
+    </div>
+  </div>
+
+  <p>前四个阶段你建立了：地图（音阶）、和弦（音程推导）、旋律（扒歌听音）、即兴（加花变化）。现在要做的，是把这些<strong>同时发生</strong>——不是三件事，是同一张地图上手指的分工。</p>
+
+  <div class="rule-callout">
+    <div class="rc-title">三层的逻辑</div>
+    <div class="rc-text">
+      地图没变，只是<em>三根手指各负责不同的层次</em>。<br>
+      不是在学新东西，是把已有的东西分配给不同手指。
+    </div>
+  </div>
+
+  <h3>5.1 · 三层分工</h3>
+
+  <div class="hand-diagram">
+    <div class="finger-card bg-blue-l">
+      <div class="fc-finger c-blue">拇指</div>
+      <div class="fc-role c-blue">低音线<br>跟着根音走<br>节拍锚点</div>
+      <div class="fc-example c-blue">C时拨A弦3品<br>Am时拨A弦开放<br>节奏要稳</div>
+    </div>
+    <div class="finger-card bg-purple-l">
+      <div class="fc-finger c-purple">中指/无名指</div>
+      <div class="fc-role c-purple">和声层<br>按和弦内音<br>可动可固定</div>
+      <div class="fc-example c-purple">按住E音(3级)<br>做持续和声<br>换和弦时跟着动</div>
+    </div>
+    <div class="finger-card bg-teal-l">
+      <div class="fc-finger c-teal">食指</div>
+      <div class="fc-role c-teal">旋律层<br>即兴走动<br>自由度最高</div>
+      <div class="fc-example c-teal">在五声地图上<br>即兴游走<br>听着弹</div>
+    </div>
+  </div>
+
+  <h3>5.2 · 建立步骤</h3>
+
+  <div class="steps">
+    <div class="step-card">
+      <div class="step-num-circle" style="background:var(--green-l);color:var(--green);">1</div>
+      <div class="step-content">
+        <div class="sc-title">两层先建立：拇指低音 + 旋律</div>
+        <div class="sc-desc">
+          拇指固定拨根音，食指即兴走旋律。<strong>先只做这两件事。</strong><br>
+          判断标准：闭上眼睛弹，能同时听到低音和旋律两条线。<br>
+          这个分工建立了，加第三层是水到渠成。
+        </div>
+      </div>
+    </div>
+    <div class="step-card">
+      <div class="step-num-circle" style="background:var(--green-l);color:var(--green);">2</div>
+      <div class="step-content">
+        <div class="sc-title">加入固定和声音</div>
+        <div class="sc-desc">
+          中指固定按一个和弦内音（比如按着E，3级），让它持续响。拇指走低音，食指走旋律。<br>
+          <strong>C和弦时：</strong>拇指拨C(1级)，中指按E(3级)持续，食指在上面游走。<br>
+          三层同时，地图没换，只是手指从2根变成3根在工作。
+        </div>
+      </div>
+    </div>
+    <div class="step-card">
+      <div class="step-num-circle" style="background:var(--green-l);color:var(--green);">3</div>
+      <div class="step-content">
+        <div class="sc-title">和声层随和弦变化</div>
+        <div class="sc-desc">
+          中间那根手指不再固定。和弦切换时，跟着新和弦的内音换一个音。<br>
+          <strong>示例：</strong>C时中指按E(3级) → Am时中指移到C(1级) → F时中指按A(6级)<br>
+          这就是即兴和声的本质：<strong>音程关系驱动手指，不是形状驱动</strong>。
+        </div>
+      </div>
+    </div>
+    <div class="step-card">
+      <div class="step-num-circle" style="background:var(--green-l);color:var(--green);">4</div>
+      <div class="step-content">
+        <div class="sc-title">加入双音和声（进阶）</div>
+        <div class="sc-desc">
+          旋律音下方同时弹一个三度音（往下数两个级数），就是双音和声，听起来像两把吉他。<br>
+          <strong>示例：</strong>旋律在E(3级) → 下方同时弹C(1级) = 三度和声<br>
+          这个技巧不需要提前想，只要知道「下方三度」这个规则，在地图上自然就能找到。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="b-title">综合练习：C — Am — F — G 完整指弹</div>
+    <ul>
+      <li>拇指按节奏走低音根音：C→A→F→G（每拍一个）</li>
+      <li>中指随和弦按对应内音：C按E · Am按C · F按A · G按B</li>
+      <li>食指在五声地图上即兴走旋律，遇到好听的地方多停几拍</li>
+      <li>从极慢开始，慢到能同时听到三个层次</li>
+      <li>不追速度，追「三层都在」这个状态</li>
+    </ul>
+  </div>
+
+  <div class="goal-box bg-green-l" style="border-color:var(--green-m);">
+    <span class="g-label" style="background:var(--green);color:#fff;">终点</span>
+    <p class="c-green">低音、和声、旋律同时出来。一把木吉他，一个人，想弹什么弹什么。这就是你一直想要的那种自由。</p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══ PRACTICE PLAN ═══ -->
+<section class="section" id="practice-plan">
+  <div class="section-header">
+    <div class="stage-num" style="background:var(--teal-l);color:var(--teal);">▸</div>
+    <div>
+      <h2>每日练习计划</h2>
+      <div class="h2-sub">30分钟 · 每个阶段都用这个结构</div>
+    </div>
+  </div>
+
+  <p>不需要每天练很久。<strong>30分钟出声音 > 2小时手指操</strong>。关键是每次都要有声音进耳朵。下面是每个阶段的日常练习内容。</p>
+
+  <h3>每日30分钟结构（通用）</h3>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>时间</th><th>内容</th><th>做法</th><th>关键点</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="td-deg" style="color:var(--teal);">5分钟</td>
+          <td><strong>单弦认音热身</strong></td>
+          <td>选一根弦，从开放弦走到12品，哼出每个C调的音的级数</td>
+          <td>嘴必须出声，说级数不说音名</td>
+        </tr>
+        <tr>
+          <td class="td-deg" style="color:var(--teal);">10分钟</td>
+          <td><strong>扒一句旋律</strong></td>
+          <td>选会唱的歌，哼一句，在吉他上找音，确认每个音是几级</td>
+          <td>不看谱，用耳朵找。每个音都要说出级数</td>
+        </tr>
+        <tr>
+          <td class="td-deg" style="color:var(--teal);">10分钟</td>
+          <td><strong>拇指低音+游走</strong></td>
+          <td>C—Am—F—G循环，拇指走根音，另一只手指在地图上即兴</td>
+          <td>慢，听，两层都要听到</td>
+        </tr>
+        <tr>
+          <td class="td-deg" style="color:var(--teal);">5分钟</td>
+          <td><strong>加花练习</strong></td>
+          <td>在C→Am、Am→F之间，练邻音滑进连接</td>
+          <td>每次加花之前先哼出那两个音</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>各阶段重点调整</h3>
+
+  <div class="two-col">
+    <div class="collapsible" style="margin:0;">
+      <div class="coll-header" onclick="toggleColl(this)">
+        <div>
+          <div class="coll-title" style="color:var(--blue);">阶段1·2 重点</div>
+          <div class="coll-sub">认音 + 和弦推导</div>
+        </div>
+        <span class="coll-icon">▼</span>
+      </div>
+      <div class="coll-body">
+        <ul style="font-size:13px;color:var(--ink2);list-style:none;padding:0;">
+          <li style="padding:4px 0;">• 10分钟练习改为：单弦走级数，6根弦轮流</li>
+          <li style="padding:4px 0;">• 每天选一个和弦，用音程公式推导出它的三个音</li>
+          <li style="padding:4px 0;">• 把和弦平移：Am → Bm → Cm → Dm 跑一遍</li>
+          <li style="padding:4px 0;">• 游走练习只用1-3-5三个音，不追速度</li>
+        </ul>
+      </div>
+    </div>
+    <div class="collapsible" style="margin:0;">
+      <div class="coll-header" onclick="toggleColl(this)">
+        <div>
+          <div class="coll-title" style="color:var(--teal);">阶段3·4 重点</div>
+          <div class="coll-sub">旋律 + 即兴加花</div>
+        </div>
+        <span class="coll-icon">▼</span>
+      </div>
+      <div class="coll-body">
+        <ul style="font-size:13px;color:var(--ink2);list-style:none;padding:0;">
+          <li style="padding:4px 0;">• 扒歌时间加到15分钟，每天扒一首歌的副歌</li>
+          <li style="padding:4px 0;">• 游走时刻意在和弦切换处加邻音连接</li>
+          <li style="padding:4px 0;">• 每周选一首歌，尝试把1645改成含251的进行</li>
+          <li style="padding:4px 0;">• 开始练前奏即兴：只用五声，对着和弦进行即兴</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:12px;" class="collapsible">
+    <div class="coll-header" onclick="toggleColl(this)">
+      <div>
+        <div class="coll-title" style="color:var(--green);">阶段5 重点</div>
+        <div class="coll-sub">三层同时 · 即兴指弹</div>
+      </div>
+      <span class="coll-icon">▼</span>
+    </div>
+    <div class="coll-body">
+      <ul style="font-size:13px;color:var(--ink2);list-style:none;padding:0;">
+        <li style="padding:4px 0;">• 前5分钟：只练拇指低音 + 中指和声，不加旋律，确认两层稳定</li>
+        <li style="padding:4px 0;">• 中间15分钟：三层同时，极慢，慢到能听到三个声部</li>
+        <li style="padding:4px 0;">• 后10分钟：选一首歌，做完整的指弹改编尝试</li>
+        <li style="padding:4px 0;">• 每天录音听回放，找哪层「掉了」</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="principle" style="margin-top:20px;">
+    <div class="p-title">核心提醒</div>
+    <p>宁愿3个音弹出情绪，也不要7个音弹成练习曲。<strong>Miles Davis 的 solo 里有大量只用2-3个音反复的乐句</strong>——音少不是问题，无情绪才是问题。每次练习追求的不是「弹了多少音」，而是「听进去了多少」。</p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══ QUICK REF ═══ -->
+<section class="section" id="quick-ref">
+  <div class="section-header">
+    <div class="stage-num" style="background:var(--amber-l);color:var(--amber);">▸</div>
+    <div>
+      <h2>快速参考</h2>
+      <div class="h2-sub">弹琴时随时查阅</div>
+    </div>
+  </div>
+
+  <h3>1645 和弦内音 + 连接速查</h3>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>和弦</th><th>内音（级数）</th><th>旋律最稳落点</th><th>下一和弦连接音</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>C（I）</strong></td>
+          <td><span class="pill bg-blue-l" style="color:var(--blue);">1</span><span class="pill bg-teal-l" style="color:var(--teal);">3</span><span class="pill bg-blue-l" style="color:var(--blue);">5</span></td>
+          <td>1级或3级</td>
+          <td>走7级(B)→接Am根音6级(A)</td>
+        </tr>
+        <tr>
+          <td><strong>Am（vi）</strong></td>
+          <td><span class="pill bg-purple-l" style="color:var(--purple);">6</span><span class="pill bg-blue-l" style="color:var(--blue);">1</span><span class="pill bg-teal-l" style="color:var(--teal);">3</span></td>
+          <td>6级或1级</td>
+          <td>走5级(G)→接F根音4级(F)</td>
+        </tr>
+        <tr>
+          <td><strong>F（IV）</strong></td>
+          <td><span class="pill bg-amber-l" style="color:var(--amber);">4</span><span class="pill bg-purple-l" style="color:var(--purple);">6</span><span class="pill bg-blue-l" style="color:var(--blue);">1</span></td>
+          <td>1级或6级</td>
+          <td>走3级(E)→接G根音5级(G)</td>
+        </tr>
+        <tr>
+          <td><strong>G（V）</strong></td>
+          <td><span class="pill bg-blue-l" style="color:var(--blue);">5</span><span class="pill bg-coral-l" style="color:var(--coral);">7</span><span class="pill bg-purple-l" style="color:var(--purple);">2</span></td>
+          <td>5级</td>
+          <td>走7级(B)→回C根音1级(C)，最强解决</td>
+        </tr>
+        <tr>
+          <td><strong>Dm（ii）</strong></td>
+          <td><span class="pill bg-purple-l" style="color:var(--purple);">2</span><span class="pill bg-amber-l" style="color:var(--amber);">4</span><span class="pill bg-purple-l" style="color:var(--purple);">6</span></td>
+          <td>2级或6级</td>
+          <td>走5级(G)→接G，完成251</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>换调速查：C调练通了，其他调怎么用</h3>
+
+  <div class="block">
+    <div class="b-title">换调只需要做一件事：平移根音</div>
+    <p style="font-size:13px;color:var(--ink2);">所有音程关系不变，只是整张地图往左或往右移动。比如G调：把C调所有级数的位置整体右移5品（或左移7品），就是G调地图。五声音阶形状、加花方法、251进行——全部一样，位置变了而已。</p>
+    <div class="table-wrap" style="margin-top:10px;">
+      <table>
+        <thead><tr><th>调</th><th>1级</th><th>1级在A弦的品位</th><th>1645（音名）</th></tr></thead>
+        <tbody>
+          <tr><td>C调</td><td class="td-deg">C</td><td>3品</td><td>C — Am — F — G</td></tr>
+          <tr><td>G调</td><td class="td-deg">G</td><td>10品 或 6弦3品</td><td>G — Em — C — D</td></tr>
+          <tr><td>D调</td><td class="td-deg">D</td><td>5品</td><td>D — Bm — G — A</td></tr>
+          <tr><td>A调</td><td class="td-deg">A</td><td>开放弦</td><td>A — F#m — D — E</td></tr>
+          <tr><td>E调</td><td class="td-deg">E</td><td>7品</td><td>E — C#m — A — B</td></tr>
+          <tr><td>F调</td><td class="td-deg">F</td><td>8品</td><td>F — Dm — Bb — C</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <h3>加花速查：最常用的5个动作</h3>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>动作名</th><th>张力音</th><th>目标音</th><th>用在哪里</th></tr></thead>
+      <tbody>
+        <tr><td><strong>导音解决</strong></td><td class="td-deg">7级 B</td><td class="td-deg">→ 1级 C</td><td>任何回C的地方</td></tr>
+        <tr><td><strong>上方邻音</strong></td><td class="td-deg">2级 D</td><td class="td-deg">→ 1级 C</td><td>旋律句收尾</td></tr>
+        <tr><td><strong>三度下行</strong></td><td class="td-deg">4级 F</td><td class="td-deg">→ 3级 E</td><td>旋律中段，流行感</td></tr>
+        <tr><td><strong>下行连接</strong></td><td class="td-deg">6级 A</td><td class="td-deg">→ 5级 G</td><td>Am → G 过渡</td></tr>
+        <tr><td><strong>上行经过</strong></td><td class="td-deg">5级 G</td><td class="td-deg">→ 6级 A</td><td>C → Am 上行</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="principle" style="margin-top:28px;">
+    <div class="p-title">最后一句话</div>
+    <p>整个体系就一张地图（C调音阶），五个阶段只是用得越来越立体。从今天开始，<strong>每次练琴出声音</strong>，三个月后你会发现自己开始在「听着弹」而不是「看着弹」——那个时刻就是你一直想要的自由。</p>
+  </div>
+
+</section>
+
+</div><!-- /content -->
+</main>
+</div><!-- /layout -->
+
+<script>
+function toggleColl(header) {
+  const body = header.nextElementSibling;
+  const isOpen = body.classList.contains('open');
+  header.classList.toggle('open', !isOpen);
+  body.classList.toggle('open', !isOpen);
+}
+
+// Nav active state
+const sections = document.querySelectorAll('section[id]');
+const navItems = document.querySelectorAll('.nav-item');
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id;
+      navItems.forEach(item => {
+        const href = item.getAttribute('href');
+        item.classList.toggle('active', href === '#' + id);
+      });
+    }
+  });
+}, { threshold: 0.3 });
+
+sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
